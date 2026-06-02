@@ -1,9 +1,5 @@
-/**
- * Vaibhav Bandgar Portfolio - Interactivity Script
- */
-
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     // 1. Navbar Scroll Handling
     const navbar = document.getElementById('navbar');
     const handleScroll = () => {
@@ -68,13 +64,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3. Smooth Scrolling for Navigation
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
+        anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');
             if (targetId === '#') return;
 
             e.preventDefault();
             const targetElement = document.querySelector(targetId);
-            
+
             if (targetElement) {
                 const navHeight = navbar.offsetHeight;
                 const elementPosition = targetElement.getBoundingClientRect().top;
@@ -124,6 +120,51 @@ document.addEventListener('DOMContentLoaded', () => {
             const x = e.clientX / window.innerWidth;
             const y = e.clientY / window.innerHeight;
             bg.style.transform = `translate(-${x * 20}px, -${y * 20}px)`;
+        });
+    }
+
+
+    // 7. Interactive Contact Form Submission
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    if (contactForm && formStatus) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Get submit button and icon/text elements
+            const submitBtn = contactForm.querySelector('.btn-submit');
+            const originalBtnContent = submitBtn.innerHTML;
+
+            // Set loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>Sending...</span> <i class="fas fa-spinner fa-spin"></i>';
+            formStatus.className = 'form-status';
+            formStatus.style.opacity = '1';
+            formStatus.textContent = '';
+
+            // Simulate API request
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnContent;
+
+                // Show success message
+                formStatus.className = 'form-status success';
+                formStatus.innerHTML = '<i class="fas fa-check-circle"></i> Message sent successfully! Thank you for reaching out.';
+
+                // Reset form fields
+                contactForm.reset();
+
+                // Fade out success message after 5 seconds
+                setTimeout(() => {
+                    formStatus.style.transition = 'opacity 0.5s ease';
+                    formStatus.style.opacity = '0';
+                    setTimeout(() => {
+                        formStatus.textContent = '';
+                        formStatus.className = 'form-status';
+                        formStatus.style.opacity = '1';
+                    }, 500);
+                }, 5000);
+            }, 1500); // 1.5 seconds simulated latency
         });
     }
 
